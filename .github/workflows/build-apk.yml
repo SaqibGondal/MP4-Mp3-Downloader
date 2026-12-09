@@ -22,7 +22,7 @@ jobs:
       - name: Install system dependencies for Buildozer
         run: |
           sudo apt-get update
-          sudo apt-get install -y git zip unzip openjdk-17-jdk python3-pip autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev
+          sudo apt-get install -y git zip unzip openjdk-17-jdk python3-pip python3-setuptools autoconf libtool pkg-config zlib1g-dev libncurses-dev cmake libffi-dev libssl-dev patchelf
 
       - name: Cache Buildozer and Android SDK
         uses: actions/cache@v4
