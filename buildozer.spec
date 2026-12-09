@@ -16,7 +16,7 @@ android.permissions = INTERNET,ACCESS_NETWORK_STATE,READ_EXTERNAL_STORAGE,WRITE_
 android.api = 34
 android.minapi = 24
 android.ndk = 25b
-android.buildtools = 34.0.0
+android.buildtools_version = 34.0.0
 android.accept_sdk_license = True
 
 [buildozer]
