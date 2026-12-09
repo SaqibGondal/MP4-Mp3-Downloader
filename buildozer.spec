@@ -1,47 +1,24 @@
-name: Build Android APK
+[app]
 
-on:
-  workflow_dispatch:
-  push:
-    branches:
-      - main
+title = Smart Media Downloader
+package.name = smartmediadownloader
+package.domain = org.gondal.smartmedia
+source.dir = .
+source.include_exts = py,png,jpg,kv,atlas,json
+version = 1.0.0
 
-jobs:
-  build:
-    runs-on: ubuntu-latest
+requirements = python3,kivy,yt-dlp,certifi,urllib3,idna,charset-normalizer
 
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+orientation = portrait
+fullscreen = 0
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
+android.permissions = INTERNET,ACCESS_NETWORK_STATE,READ_EXTERNAL_STORAGE,WRITE_EXTERNAL_STORAGE
+android.api = 34
+android.minapi = 24
+android.ndk = 25b
+android.buildtools_version = 34.0.0
+android.accept_sdk_license = True
 
-      - name: Install system dependencies for Buildozer
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y git zip unzip openjdk-17-jdk python3-pip python3-setuptools autoconf libtool pkg-config zlib1g-dev libncurses-dev cmake libffi-dev libssl-dev patchelf
-
-      - name: Cache Buildozer and Android SDK
-        uses: actions/cache@v4
-        with:
-          path: |
-            ~/.buildozer
-            ~/.gradle
-          key: buildozer-v4-${{ runner.os }}-${{ hashFiles('buildozer.spec') }}
-
-      - name: Install Buildozer and Cython
-        run: |
-          python -m pip install --upgrade pip cython==0.29.36 buildozer
-
-      - name: Build Android APK
-        run: |
-          buildozer android debug
-
-      - name: Upload APK Artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: SmartMediaDownloader-APK
-          path: bin/*.apk
+[buildozer]
+log_level = 2
+warn_on_root = 1
