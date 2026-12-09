@@ -30,7 +30,7 @@ jobs:
           path: |
             ~/.buildozer
             ~/.gradle
-          key: buildozer-v8-${{ runner.os }}-${{ hashFiles('buildozer.spec') }}
+          key: buildozer-v9-${{ runner.os }}-${{ hashFiles('buildozer.spec') }}
 
       - name: Install Buildozer and Cython
         run: |
@@ -39,6 +39,8 @@ jobs:
       - name: Build Android APK
         env:
           ACLOCAL_PATH: "/usr/share/aclocal"
+          LIBTOOLIZE: "libtoolize"
+          AUTORECONF: "autoreconf -fiv"
         run: |
           buildozer android debug
 
