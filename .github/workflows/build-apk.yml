@@ -30,18 +30,18 @@ jobs:
           path: |
             ~/.buildozer
             ~/.gradle
-          key: buildozer-v9-${{ runner.os }}-${{ hashFiles('buildozer.spec') }}
+          key: buildozer-v10-${{ runner.os }}-${{ hashFiles('buildozer.spec') }}
 
       - name: Install Buildozer and Cython
         run: |
           python -m pip install --upgrade pip cython==0.29.36 buildozer==1.5.0
 
       - name: Build Android APK
-        env:
-          ACLOCAL_PATH: "/usr/share/aclocal"
-          LIBTOOLIZE: "libtoolize"
-          AUTORECONF: "autoreconf -fiv"
         run: |
+          sudo mv /usr/bin/aclocal /usr/bin/aclocal.real || true
+          printf '#!/bin/sh\nexec /usr/bin/aclocal.real -I /usr/share/aclocal "$@"\n' | sudo tee /usr/bin/aclocal > /dev/null
+          sudo chmod +x /usr/bin/aclocal
+          rm -rf .buildozer/android/platform/build-*/build/other_builds/libffi
           buildozer android debug
 
       - name: Upload APK Artifact
