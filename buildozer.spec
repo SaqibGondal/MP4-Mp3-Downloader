@@ -15,6 +15,8 @@ fullscreen = 0
 android.permissions = INTERNET,ACCESS_NETWORK_STATE,READ_EXTERNAL_STORAGE,WRITE_EXTERNAL_STORAGE
 android.api = 34
 android.minapi = 24
+android.ndk = 25b
+android.buildtools = 34.0.0
 android.accept_sdk_license = True
 
 [buildozer]
